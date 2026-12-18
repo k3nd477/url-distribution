@@ -31,7 +31,7 @@ This skill helps you understand your content structure by:
 3. Grouping content by the first URL path segment (e.g., `/podcast`, `/questions`, `/articles`)
 4. Generating a markdown table with counts and percentages
 5. Optionally listing all files in each category
-6. Saving the report to `.seo-content/url-distribution/url-distro-YYYY-MM-DD.md`
+6. Saving the report to `<outputDir>/url-distribution/url-distro-YYYY-MM-DD.md` (`outputDir` defaults to `.seo-content`, see step 6)
 
 ## Analysis Process
 
@@ -156,10 +156,16 @@ Keep insights concise and actionable.
 
 ### 6. Save Report to File
 
+**Resolve `<outputDir>`:**
+- Read `outputDir` from `.seo-content/config.json` in the project root, if the file exists and sets it
+- Otherwise read it from `~/.claude/skills/seo-strategy/config.json`, if that sets it
+- Otherwise use `.seo-content`
+- Relative values resolve against the project root; expand a leading `~` to the home directory
+- The config file always stays at `.seo-content/config.json`; only the output moves
+
 **Create output directory:**
-- Output path: `.seo-content/url-distribution/`
-- Check if directory exists
-- If not, create it using `mkdir -p .seo-content/url-distribution`
+- Output path: `<outputDir>/url-distribution/`
+- Create it if needed with `mkdir -p "<resolved path>/url-distribution"`
 
 **Generate filename with timestamp:**
 - Format: `url-distro-YYYY-MM-DD.md`
@@ -169,7 +175,7 @@ Keep insights concise and actionable.
 **Write report file:**
 - Use Write tool to save the report
 - Include timestamp in the report header: `*Generated: February 16, 2026*`
-- Full path example: `.seo-content/url-distribution/url-distro-2026-02-16.md`
+- Full path example: `<outputDir>/url-distribution/url-distro-2026-02-16.md`
 
 **Handle existing files:**
 - If file already exists for today's date, inform user
