@@ -78,7 +78,7 @@ your-project/
 └── [your other project files]
 ```
 
-**Note:** The `.seo-content/` output directory is created in YOUR project root, not in the skill repository.
+**Note:** Output goes to `<outputDir>`, which defaults to `.seo-content/` in YOUR project root, not in the skill repository. Set `outputDir` in `.seo-content/config.json` to write it somewhere else (relative to the project root, absolute, or starting with `~`).
 
 ## Usage
 
@@ -90,7 +90,7 @@ Once installed, invoke the skill in Claude Code:
 /url-distribution
 ```
 
-Analyzes the default `./content` directory and saves a distribution report to `.seo-content/url-distribution/url-distro-YYYY-MM-DD.md`.
+Analyzes the default `./content` directory and saves a distribution report to `<outputDir>/url-distribution/url-distro-YYYY-MM-DD.md`.
 
 ### Analyze Specific Directory
 
@@ -108,7 +108,7 @@ Shows all files grouped under each path prefix.
 
 ## What You'll Get
 
-The skill generates a markdown report saved to `.seo-content/url-distribution/url-distro-YYYY-MM-DD.md` with:
+The skill generates a markdown report saved to `<outputDir>/url-distribution/url-distro-YYYY-MM-DD.md` with:
 
 - **Generation timestamp** (in both filename and content)
 - **Summary statistics** (total files, files with/without URLs, unique prefixes)
@@ -122,12 +122,12 @@ The skill generates a markdown report saved to `.seo-content/url-distribution/ur
 
 Reports are saved to:
 ```
-.seo-content/url-distribution/url-distro-YYYY-MM-DD.md
+<outputDir>/url-distribution/url-distro-YYYY-MM-DD.md
 ```
 
 Example:
 ```
-.seo-content/url-distribution/url-distro-2026-02-16.md
+<outputDir>/url-distribution/url-distro-2026-02-16.md
 ```
 
 The directory is created automatically if it doesn't exist. Running the skill multiple times on the same day will prompt you to overwrite the existing file.
@@ -208,7 +208,7 @@ This skill complements the `seo-strategy` skill by providing data-driven insight
 ```bash
 /url-distribution
 ```
-Generates: `.seo-content/url-distribution/url-distro-YYYY-MM-DD.md`
+Generates: `<outputDir>/url-distribution/url-distro-YYYY-MM-DD.md`
 
 **Step 2: Generate Strategy** (seo-strategy skill)
 ```bash
@@ -228,7 +228,7 @@ Compare date-stamped reports to see how your content distribution evolves.
 - **seo-strategy skill**: Strategic content planning (comprehensive, periodic)
 - **seo-content-drafts skill**: Content creation (generates articles that affect distribution)
 
-All skills share the `.seo-content/` output directory for seamless integration.
+All skills share the `<outputDir>/` output directory for seamless integration.
 
 #### Independent Usage
 
@@ -250,7 +250,7 @@ You can use this skill independently for:
 2. Extracts the `url:` field from each file's front matter
 3. Groups by the first URL path segment
 4. Generates a distribution table sorted by count
-5. Saves the report to `.seo-content/url-distribution/` with date-stamped filename
+5. Saves the report to `<outputDir>/url-distribution/` with date-stamped filename
 
 ## Limitations
 

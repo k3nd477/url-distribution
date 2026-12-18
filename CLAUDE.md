@@ -15,7 +15,7 @@ This repository contains a single Claude Code skill with the following structure
   - Invoked via: `/url-distribution [directory] [--detailed]`
   - Accepts optional directory argument (defaults to `./content`)
   - Supports `--detailed` flag to show file lists per category
-  - Saves output to `.seo-content/url-distribution/url-distro-YYYY-MM-DD.md`
+  - Saves output to `<outputDir>/url-distribution/url-distro-YYYY-MM-DD.md`
 
 - **README.md**: User-facing documentation
   - Installation instructions (submodule or personal)
@@ -25,7 +25,7 @@ This repository contains a single Claude Code skill with the following structure
 
 - **No configuration files**: Skill uses command-line arguments only
 - **No references directory**: All instructions are self-contained in SKILL.md
-- **Output directory**: `.seo-content/url-distribution/` (created automatically)
+- **Output directory**: `<outputDir>/url-distribution/` (created automatically)
 
 ## How the Skill Works
 
@@ -61,7 +61,7 @@ When invoked with `/url-distribution [directory] [--detailed]`, Claude follows t
    - Include timestamp in report header (e.g., "*Generated: February 16, 2026*")
 
 6. **Save report to file**:
-   - Create output directory: `.seo-content/url-distribution/` (if not exists)
+   - Create output directory: `<outputDir>/url-distribution/` (if not exists)
    - Generate filename with date: `url-distro-YYYY-MM-DD.md`
    - Write report using Write tool
    - Handle existing files (prompt user to overwrite or cancel)
@@ -69,7 +69,7 @@ When invoked with `/url-distribution [directory] [--detailed]`, Claude follows t
 
 ## Key Features
 
-- **Date-stamped output**: Saves reports to `.seo-content/url-distribution/url-distro-YYYY-MM-DD.md`
+- **Date-stamped output**: Saves reports to `<outputDir>/url-distribution/url-distro-YYYY-MM-DD.md`
 - **Timestamped reports**: Includes generation timestamp in both filename and content
 - **No configuration needed**: Works out of the box with sensible defaults
 - **Static site agnostic**: Works with Hugo, Jekyll, Eleventy, or any SSG that uses front matter
@@ -96,7 +96,7 @@ When invoked with `/url-distribution [directory] [--detailed]`, Claude follows t
 ### Independence
 - **No skill dependencies**: Works standalone, doesn't require other skills
 - **No external data**: Only reads from markdown files
-- **Consistent output location**: Uses `.seo-content/` convention like other K3ND477 skills
+- **Consistent output location**: Uses the shared `outputDir` setting (default `.seo-content`, read from `.seo-content/config.json`) like other K3ND477 skills
 
 ## Testing the Skill
 
@@ -131,7 +131,7 @@ When invoked with `/url-distribution [directory] [--detailed]`, Claude follows t
    - Excludes transcript.md and _index.md files
    - Extracts URLs from front matter
    - Groups by path prefix correctly
-   - Creates `.seo-content/url-distribution/` directory
+   - Creates `<outputDir>/url-distribution/` directory
    - Saves report to `url-distro-YYYY-MM-DD.md`
    - Includes timestamp in filename and content
    - Displays confirmation with file path
@@ -167,7 +167,7 @@ When invoked with `/url-distribution [directory] [--detailed]`, Claude follows t
 - **Large sites**: 100+ files (performance test)
 - **No front matter**: Files without front matter at all
 - **Existing file**: Running twice on same day (overwrite prompt)
-- **Output directory creation**: Running when `.seo-content/` doesn't exist
+- **Output directory creation**: Running when `<outputDir>/` doesn't exist
 
 ## Modifying the Skill
 
